@@ -9,8 +9,8 @@ const RightContent1 = (props) => {
                 <p className='text-white text-xl leading-normal mt-20'>Prime customers, that have access to bank credit and are satisfied with the current product</p>
             </div>
             <div className='flex justify-between '>
-                <button className='bg-blue-500  text-white px-8 py-2 rounded-full font-medium'>{props.tag}</button>
-                <button className='bg-blue-500  text-white px-3 py-2 rounded-full font-medium'><FaArrowRight /></button>
+                <button style={{ backgroundColor: props.backgroundColor, color: props.color }}  className='  text-white px-8 py-2 rounded-full font-medium'>{props.tag}</button>
+                <button style={{ backgroundColor: props.backgroundColor, color: props.color }} className='text-white px-3 py-2 rounded-full font-medium'><FaArrowRight /></button>
             </div>
         </div>
     )
