@@ -29,7 +29,7 @@ const App = () => {
       intro: 'Prime customers, that have access to bank credit and are not satisfied with the current service',
       tag: 'Underbanked',
       backgroundColor: 'pink',
-      color: 'orange'
+      color: 'black'
     }
   ]
   return (
