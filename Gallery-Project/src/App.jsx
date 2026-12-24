@@ -1,34 +1,28 @@
+import React from 'react'
+import axios from 'axios'
 import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
 
-function App() {
-  const [count, setCount] = useState(0)
+const App = () => {
+  const [userData, setUserData] = useState([]);
 
+  const getData = async () => {
+    const response = await axios.get('https://jsonplaceholder.typicode.com/users')
+    setUserData(response.data)
+    console.log(response.data);
+
+  }
+  let printUserData = 'No Data available'
+
+  if(userData.length>0){
+    printUserData = userData.map(function(elem,idx){
+      return idx
+    })
+  }
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
+    <div className="h-screen p-4 bg-orange-500">
+      <button onClick={getData} className='bg-green-500 px-5 py-3 rounded text-white mb-3 active:scale-95'>Get Data</button>
+      <div>{printUserData}</div>
+    </div>
   )
 }
 
