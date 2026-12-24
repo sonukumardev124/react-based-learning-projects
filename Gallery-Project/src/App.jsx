@@ -6,16 +6,17 @@ const App = () => {
   const [userData, setUserData] = useState([]);
 
   const getData = async () => {
-    const response = await axios.get('https://jsonplaceholder.typicode.com/users')
+    const response = await axios.get('https://picsum.photos/v2/list?page=2&limit=15')
     setUserData(response.data)
     console.log(response.data);
 
   }
-  let printUserData = 'No Data available'
-
-  if(userData.length>0){
-    printUserData = userData.map(function(elem,idx){
-      return idx
+  let printUserData = 'No data available'
+  if (userData.length > 0) {
+    printUserData = userData.map(function (elem, idx) {
+      return <div>
+        <img src={elem.download_url} alt="" />
+        </div>
     })
   }
   return (
