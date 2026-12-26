@@ -6,7 +6,7 @@ const App = () => {
   const [userData, setUserData] = useState([]);
 
   const getData = async () => {
-    const response = await axios.get('https://picsum.photos/v2/list?page=2&limit=30')
+    const response = await axios.get('https://picsum.photos/v2/list?page=3&limit=30')
     setUserData(response.data)
     console.log(response.data);
 
@@ -25,7 +25,7 @@ const App = () => {
     })
   }
   return (
-    <div className="h-screen p-4 bg-black text-white overflow-auto">
+    <div className="h-screen p-4 lg:bg-black  sm:bg-pink-600 md:bg-red-500 text-white overflow-auto">
       <button onClick={getData} className='bg-green-500 px-5 py-3 rounded text-white mb-3 active:scale-95'>Get Data</button>
       <div className='flex flex-wrap gap-5'>{printUserData}</div>
     </div>
