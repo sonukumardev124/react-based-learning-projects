@@ -4,10 +4,11 @@ import axios from 'axios'
 
 const App = () => {
   const [userData, setUserData] = useState([])
+  const [index, setIndex] = useState(1);
 
   const getData = async () => {
     try {
-      const response = await axios.get('https://picsum.photos/v2/list?page=3&limit=30')
+      const response = await axios.get(`https://picsum.photos/v2/list?page=${index}&limit=25`)
       setUserData(response.data)
     } catch (error) {
       console.log('Error fetching data:', error)
@@ -16,9 +17,9 @@ const App = () => {
 
   useEffect(() => {
     getData()
-  }, [])
+  }, [index])
 
-  let printUserData = <h2>No data available</h2>
+  let printUserData = <h2 className='text-gray-500 text-lg  absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2'>Loading...</h2>
 
   if (userData.length > 0) {
     printUserData = userData.map((elem) => {
@@ -39,10 +40,26 @@ const App = () => {
 
   return (
     <div className="min-h-screen p-4 lg:bg-black sm:bg-pink-600 md:bg-red-500 text-white overflow-auto">
-      <div className="flex flex-wrap gap-5">
+      <h1 className='fixed bg-red-500 text-6xl'>{index}</h1>
+      <div className="flex flex-wrap gap-5 p-3">
         {printUserData}
       </div>
-    </div>
+      <div className='flex justify-center gap-6 p-4'>
+        <button onClick={() => {
+          if (index > 1) {
+            (setIndex(index - 1))
+            setUserData([])
+          }
+        }}
+          className='bg-amber-500  cursor-pointer active:scale-95 text-black rounded px-6 py-3 font-bold'>Prev</button>
+        <button onClick={() => {
+          (setIndex(index + 1))
+            setUserData([])
+
+        }}
+          className='bg-amber-500  cursor-pointer active:scale-95 text-black rounded px-6 py-3 font-bold'>Next</button>
+      </div>
+    </div >
   )
 }
 
