@@ -1,6 +1,7 @@
 
 import React, { useState, useEffect } from 'react'
 import axios from 'axios'
+import Card from './components/Card';
 
 const App = () => {
   const [userData, setUserData] = useState([])
@@ -25,14 +26,7 @@ const App = () => {
     printUserData = userData.map((elem) => {
       return (
         <div key={elem.id}>
-          <a href={elem.url} target="_blank" rel="noreferrer">
-            <div className="h-44 w-48 rounded-xl overflow-hidden bg-white">
-              <img className="h-full w-full object-cover" src={elem.download_url} alt={elem.author} />
-            </div>
-            <h2 className="font-bold text-lg text-gray-400 m-2">
-              {elem.author}
-            </h2>
-          </a>
+         <Card elem={elem} />
         </div>
       )
     })
