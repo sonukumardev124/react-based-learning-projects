@@ -1,9 +1,18 @@
 import React from 'react'
+import { Route, Routes } from 'react-router-dom'
+import Home from './assets/pages/Home'
+import About from './assets/pages/About'
+import Contact from './assets/pages/Contact'
+
 
 const App = () => {
   return (
-    <div className='flex justify-center items-center min-h-screen text-3xl font-bold bg-red-500 text-white'>
-      I am back
+    <div>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/contact" element={<Contact />} />
+      </Routes>
     </div>
   )
 }
