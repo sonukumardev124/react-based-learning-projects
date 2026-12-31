@@ -19,5 +19,6 @@ h1{
     font-family: 'Arial', sans-serif;
     text-decoration: underline;
     opacity: 0.4;
+    white-space: nowrap;
     user-select: none;
 }
